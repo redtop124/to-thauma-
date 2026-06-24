@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Το Θαυμα</title>
+    <style>
+        /* Base Styles */
+        :root {
+            /* Darker, Bluer Midnight & Yellow Theme */
+            --primary-color: #0b1021;     /* Deep Dark Navy */
+            --secondary-color: #ffcc00;   /* Bright Vibrant Yellow */
+            --bg-color: #03040a;          /* Almost-black Midnight Blue */
+            --text-color: #d1d8f0;        /* Soft icy blue/white for text */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(8, 12, 26, 0.95); /* Deep translucent navy */
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.8);
+            border-bottom: 1px solid #1a2342;
+        }
+        nav .logo {
+            color: var(--secondary-color);
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 45px;
+        }
+        nav ul li a {
+            color: #e0e6ff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+        }
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Responsiveness Rules */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px 10px;
+                gap: 10px;
+            }
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav .logo {
+                font-size: 22px;
+            }
+            nav ul li a {
+                font-size: 1rem;
+                padding: 5px;
+            }
+            #home h1 {
+                font-size: 2.8rem !important;
+            }
+            #home p {
+                font-size: 1.2rem !important;
+            }
+            .phone-number {
+                font-size: 2rem !important;
+                padding: 10px 20px !important;
+            }
+            .section-title {
+                font-size: 2.2rem !important;
+            }
+            .slider-wrapper {
+                padding: 0 20px !important;
+            }
+            .slider-btn {
+                width: 35px !important;
+                height: 35px !important;
+                font-size: 1rem !important;
+            }
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            /* Darker blue gradient overlay */
+            background: linear-gradient(rgba(3, 4, 10, 0.85), rgba(11, 16, 33, 0.85)), url('https://scontent.fskg5-1.fna.fbcdn.net/v/t1.6435-9/136142907_3790111611052912_6983009424174803787_n.jpg?stp=dst-jpg_tt6&cstp=mx720x960&ctp=s720x960&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=GRDIEfdZRMwQ7kNvwFqk8MS&_nc_oc=AdoZm0wXP4dLHgkY7GMQZDbEfNz6FZBhMjCKF_mpsE286lLvucgmpCuSTHpOk0pbZOVc7cRLEr4qC2dpZi9Rd1jE&_nc_zt=23&_nc_ht=scontent.fskg5-1.fna&_nc_gid=y-gMtTsFfnoH3dOvp4qTBg&_nc_ss=7b289&oh=00_Af9pMg6bweKlZ8-tstUlkHkytosnEkNoEHotTS3f8IbJDA&oe=6A62E5A2') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            background-attachment: fixed;
+        }
+        #home h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+            animation: fadeInDown 1s ease-out;
+            color: var(--secondary-color);
+        }
+        #home p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            padding: 0 15px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.9);
+            color: #e0e6ff;
+        }
+        #home .cta-btn {
+            padding: 15px 35px;
+            background: var(--secondary-color);
+            color: #03040a; /* Almost black text */
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 1s both;
+            box-shadow: 0 4px 20px rgba(255, 204, 0, 0.4);
+        }
+        #home .cta-btn:hover {
+            background: #e6b800;
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6);
+        }
+
+        /* Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Generic Section Style */
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--secondary-color); 
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+            border: 2px solid #1a2342; /* Deep blue border */
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Slider Wrapper */
+        #reviews {
+            background-color: #070914; /* Extremely dark blue background */
+            padding-bottom: 100px;
+            border-top: 1px solid #131a33;
+            border-bottom: 1px solid #131a33;
+        }
+        .slider-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 50px; 
+        }
+        .slider-btn {
+            background: var(--primary-color);
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: absolute;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            transition: background 0.3s, transform 0.2s, color 0.3s, box-shadow 0.3s;
+        }
+        .slider-btn:hover {
+            background: var(--secondary-color);
+            color: #03040a;
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.4);
+        }
+        .slider-btn.prev {
+            left: 0;
+        }
+        .slider-btn.next {
+            right: 0;
+        }
+        .testimonials-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            width: 100%;
+        }
+        .testimonials-container::-webkit-scrollbar {
+            display: none;
+        }
+        .testimonial-card {
+            min-width: 320px;
+            flex: 0 0 calc(33.333% - 20px);
+            background: #10142b; /* Rich dark navy card */
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            scroll-snap-align: start;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--secondary-color);
+        }
+        @media (max-width: 900px) {
+            .testimonial-card { flex: 0 0 calc(50% - 15px); }
+        }
+        @media (max-width: 600px) {
+            .testimonial-card { flex: 0 0 100%; }
+        }
+        .stars {
+            color: var(--secondary-color); 
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.3);
+        }
+        .review-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #a6b2d8; /* Muted icy blue text */
+            font-size: 1.05rem;
+        }
+        .reviewer {
+            font-weight: bold;
+            color: var(--secondary-color); 
+            text-align: right;
+            border-top: 1px solid #1a2342; /* Darker line */
+            padding-top: 15px;
+        }
+
+        /* Contact & Footer */
+        #contact {
+            background: var(--primary-color);
+            color: #d1d8f0;
+            text-align: center;
+        }
+        #contact .section-title {
+            color: var(--secondary-color);
+        }
+        .contact-info {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .phone-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 20px 0;
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 15px;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+        }
+        .phone-number:hover {
+            background: rgba(255, 204, 0, 0.1); 
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.2);
+        }
+        footer {
+            background: #010205; /* Pitch black with the slightest blue tint */
+            color: #5e6a8e; /* Very muted grayish-blue */
+            text-align: center;
+            padding: 25px;
+            font-size: 1rem;
+            border-top: 1px solid #0f152b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Το Θαυμα</a>
+        <ul>
+            <li><a href="#home">Αρχική</a></li>
+            <li><a href="#gallery">Προϊόντα</a></li>
+            <li><a href="#reviews">Αξιολογήσεις</a></li>
+            <li><a href="#contact">Επικοινωνία</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <h1>Το Θαυμα</h1>
+        <p>Το Κοσμηματοπωλείο-θαύμα της Λάρισας.</p>
+        <a href="#contact" class="cta-btn">Καλέστε μας τώρα</a>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title fade-in">Ο Χώρος & Τα Προϊόντα Μας</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-1.fna.fbcdn.net/v/t1.6435-9/136142907_3790111611052912_6983009424174803787_n.jpg?stp=dst-jpg_tt6&cstp=mx720x960&ctp=s720x960&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=GRDIEfdZRMwQ7kNvwFqk8MS&_nc_oc=AdoZm0wXP4dLHgkY7GMQZDbEfNz6FZBhMjCKF_mpsE286lLvucgmpCuSTHpOk0pbZOVc7cRLEr4qC2dpZi9Rd1jE&_nc_zt=23&_nc_ht=scontent.fskg5-1.fna&_nc_gid=y-gMtTsFfnoH3dOvp4qTBg&_nc_ss=7b289&oh=00_Af9pMg6bweKlZ8-tstUlkHkytosnEkNoEHotTS3f8IbJDA&oe=6A62E5A2"></div>
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-1.fna.fbcdn.net/v/t39.30808-6/492329453_1294350146032288_6007334688036570915_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=OC32p1PiraUQ7kNvwGISFp5&_nc_oc=AdrWx7CT6DIgAz0Vf4tEbP5MoccSzf7HLziP727EYAgdTMQj1tAUqivX0wpaOjdxLsKQZPdpyCiUb-aE95ZzGLh8&_nc_zt=23&_nc_ht=scontent.fskg5-1.fna&_nc_gid=N2rgPifscocFSs1WO3keDA&_nc_ss=7b289&oh=00_Af-dS0q9dXp8Gir0siSUMyiL-nD7Pvh-DmtV84TplJWcfg&oe=6A415528"></div>
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-1.fna.fbcdn.net/v/t1.6435-9/136459946_3790112097719530_7625921218147831339_n.jpg?stp=dst-jpg_tt6&cstp=mx720x960&ctp=s720x960&_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Z0RZZG6SQA4Q7kNvwG9lo4W&_nc_oc=AdrJMuO2ghEJnPRWfB6xEDSyYWVhEkg0ZLN5V8Gip0NLA2Q7ihlLuDZ5PPl_42A0Rxx7fwn3OeVlQL9c33xtzmhw&_nc_zt=23&_nc_ht=scontent.fskg5-1.fna&_nc_gid=4R0mDMxgEGTE6ABKvaF3iQ&_nc_ss=7b289&oh=00_Af-C29y_X7L35d7TujrXzngEuoEmUwwzQgwIcTvzH4WE6w&oe=6A62F62F"></div>
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-2.fna.fbcdn.net/v/t39.30808-6/545605006_24694528336851268_5730792048308699869_n.jpg?stp=dst-jpg_tt6&cstp=mx960x720&ctp=s960x720&_nc_cat=104&ccb=1-7&_nc_sid=cf85f3&_nc_ohc=GAiBwXdOsRcQ7kNvwGwBBFF&_nc_oc=AdpqYAHTRlpXaZQYRSzh0kPkNUkA9WBP4F7faacRKWxbk5c6FAZrPeb3geFvaXf2_TXCqTVWLQwk49svX0lHe9mp&_nc_zt=23&_nc_ht=scontent.fskg5-2.fna&_nc_gid=ligu-dJPz1U2DYPHWGfkdg&_nc_ss=7b289&oh=00_Af881n6HFkGd1Tb8wKekebVsMMM2llbOTy-UQfHqllnl8w&oe=6A41731D"></div>
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-2.fna.fbcdn.net/v/t39.30808-6/555520319_24838296829141084_2109864464884356937_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s1536x2048&_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_ohc=-g6AdIede74Q7kNvwHu-WFb&_nc_oc=AdpFayhVnfmrgIzJ3fujttt59SKMXvFe6QgP8QKYt7RV3FpDZxlaSW4D6Tfa0UM1eD3D8GFAeSV4snown3Xf2UN-&_nc_zt=23&_nc_ht=scontent.fskg5-2.fna&_nc_gid=QcCoNMi4wxa9kxEoKtUoDw&_nc_ss=7b289&oh=00_Af-bL5oJg0-iVPooz7rtrnXGTU5IP8q1uNqahSnDgmtMHQ&oe=6A416EE6"></div>
+            <div class="gallery-item fade-in"><img src="https://scontent.fskg5-2.fna.fbcdn.net/v/t1.6435-9/181574743_4116577165073020_3203088798947442648_n.jpg?stp=dst-jpg_tt6&cstp=mx720x960&ctp=s720x960&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_ohc=FrzG0ipPfVYQ7kNvwE0TZen&_nc_oc=Ado0YD51Pm9mJ-SsMYASRSo77RjLpCY3NNNzmFLr_RPjWzvSWikS9wPQWsr7PSMUCMMjBqA6nZrPPtxH8GgWZ0Rm&_nc_zt=23&_nc_ht=scontent.fskg5-2.fna&_nc_gid=A9KWAPJIioKsBbLGa57qkg&_nc_ss=7b289&oh=00_Af9dBNF9jJoqwHlZnMJTvAD-v5gU20P5xPtT57jHtN7YfA&oe=6A62F9F9"></div>
+        </div>
+    </section>
+
+    <section id="reviews" style="max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title fade-in">Τι Λένε Για Εμάς</h2>
+            
+            <div class="slider-wrapper fade-in">
+                <button class="slider-btn prev" id="prevBtn">&#10094;</button>
+                
+                <div class="testimonials-container" id="testiContainer">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Πολυ καλη εξυπητετηση ωραια ατμοσφαιρα και βασικη καθογηση απο το παιδι που μας εξυπηρετησε στην αρεσκια μας !!!"</p>
+                        <div class="reviewer">— PURPLE HOOD</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Όμορφος χώρος με ιδιαίτερο χαρακτήρα,η κυρία και το παλικάρι πολύ εξυπηρετικοί όπου με τη βοήθεια τους με καθοδήγησαν να βρω το κατάλληλο δώρο για την κοπέλα μου.Σίγουρα θα το ξαναεπισκεφτώ."</p>
+                        <div class="reviewer">— Βαγγέλης Παπαδημητριου</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Υπέροχο κατάστημα και ΠΟΛΥ καλή άνθρωποι με ΑΓΑΠΗ σου μιλάνε στα εξηγούνε σου δίνουν θετική ενέργεια .λοιπόν ένα λέω Φ Α Ν Τ Α Σ Τ Ι Κ Ο💕👑❤️"</p>
+                        <div class="reviewer">— Alex Salvatores</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Το καλύτερο σε όλα!!!Άψογη η κυρία με καλούς τρόπους κ παρα πολυ καλές τιμες!Αν ειχε κ παραπανω αστερια θα εβαζα!"</p>
+                        <div class="reviewer">— Ε</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="review-text">"Η εξυπηρέτηση άριστη!!!το παιδί που δουλεύει με βοήθησε πάρα πολύ και η εξυπηρέτηση άριστη..είχα χωρίσει με την δικιά μουυ και οντωςς μου βρήκε το κατάλληλο δώρο για να τα ξαναβρούμε.. μπράβο σε αυτήν την ιδέα"</p>
+                        <div class="reviewer">— Ontop Nostop</div>
+                    </div>
+                </div>
+
+                <button class="slider-btn next" id="nextBtn">&#10095;</button>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="contact" style="max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;" class="fade-in">
+            <h2 class="section-title">Επικοινωνία</h2>
+            <p>Σας περιμένουμε στο κατάστημά μας για να μαγευτείτε με τα προϊόντα μας!</p>
+            <div class="contact-info">
+                <span style="font-size: 1.2rem; margin-top: 20px;">Τηλέφωνο Επικοινωνίας:</span>
+                <a href="tel:2414003762" class="phone-number">241 053 7094</a>
+                <p style="font-size: 1.1rem; margin-top: 10px;">
+                    <strong>Διεύθυνση:</strong> Πατρόκλου 20, Λάρισα 412 22
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Το Θαύμα. Με επιφύλαξη παντός δικαιώματος.</p>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Fade-in animation logic
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.fade-in').forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Slider Logic
+            const testiContainer = document.getElementById('testiContainer');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // Scroll amount equals roughly the width of one card + the gap (320px + 30px)
+            const scrollAmount = 350;
+
+            prevBtn.addEventListener('click', () => {
+                testiContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+
+            nextBtn.addEventListener('click', () => {
+                testiContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
